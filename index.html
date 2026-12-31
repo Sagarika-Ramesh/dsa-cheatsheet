@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSA Cheatsheet</title>
+<meta name="description" content="Cheatsheet for data structures and algorithms by Sagarika Ramesh.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232340c8'/%3E%3Cpath d='M16 9 8 22M16 9l8 13' stroke='%23fff' stroke-width='2'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='8' cy='22' r='4'/%3E%3Ccircle cx='24' cy='22' r='4'/%3E%3C/g%3E%3Ccircle cx='16' cy='9' r='4' fill='%23ff8a3d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e1330);--ink:light-dark(#141a3a,#eceffd);--soft:light-dark(#555d80,#a9b1d6);
+--line:light-dark(#d5daee,#2c3563);--panel:light-dark(#eef1fd,#182049);--link:light-dark(#2340c8,#9db0ff);
+--blue:#2340c8;--blue2:#1a2f9b;--orange:#ff8a3d;
+--sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:26px;font-weight:800}
+.band{padding-inline:max(5vw,16px)}
+.wrap{max-width:1120px;margin-inline:auto}
+/* home */
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:center;padding-block:clamp(28px,4vw,56px)}
+.hero svg{width:100%;height:auto;display:block}
+.hero .e{stroke:#7f93f0;stroke-width:3}.hero .e.on{stroke:var(--orange);stroke-width:5}
+.hero circle{fill:#fff}.hero .on circle{fill:var(--orange)}
+.hero text{font:600 20px var(--mono);fill:#141a3a;text-anchor:middle;dominant-baseline:central}
+.find{padding-top:32px}
+.find input{width:100%;max-width:460px;height:48px;padding:0 16px;font:16px var(--sans);color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;padding-block:40px 72px}
+.groups ul{list-style:none;margin:16px 0 0;padding:0;border-top:2px solid var(--ink)}
+.groups li a{display:block;padding:14px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.groups li b{display:block;font-size:19px}.groups li span{color:var(--soft)}
+.groups li a:hover b{color:var(--link);text-decoration:underline}
+.none{margin:16px 0 0;padding-top:14px;border-top:2px solid var(--ink);color:var(--soft)}
+/* topic */
+.top{background:var(--blue);color:#fff;padding-block:20px 36px}
+.top a{color:#fff;display:inline-block;padding:10px 0;margin-bottom:12px}
+.top p{margin:12px 0 0;max-width:62ch;font-size:19px}
+.body{padding-block:36px 72px}
+.body section{margin-bottom:40px}
+.body h2{margin-bottom:12px}
+.body p,.body li{max-width:70ch}
+.body :not(pre)>code{font:.9em var(--mono);background:var(--panel);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.fig{background:var(--panel);border-radius:12px;padding:20px;overflow-x:auto;margin:0 0 40px}
+.fig svg{display:block;width:100%;min-width:520px;max-width:760px;height:auto;margin:auto}
+.fig text{font:600 16px var(--mono);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.fig .node{fill:var(--bg);stroke:var(--ink);stroke-width:2}.fig .hot{fill:var(--orange);stroke:#141a3a;stroke-width:2}
+.fig text.onhot{fill:#141a3a}.fig .edge{stroke:var(--soft);stroke-width:2;fill:none}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;max-width:760px}
+th,td{text-align:left;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--ink)}td:not(:first-child){font-family:var(--mono);font-size:15px}
+.code{position:relative;margin:0 0 20px}
+.code h3{font-size:15px;font-weight:600;padding:0 90px 0 0;min-height:44px;display:flex;align-items:center}
+.code button{position:absolute;right:0;top:0;height:40px;padding:0 16px;font:600 14px var(--sans);color:var(--ink);background:var(--panel);border:0;border-radius:8px;cursor:pointer}
+pre{margin:0;padding:18px 20px;background:#111838;color:#eceffd;border-radius:10px;overflow-x:auto;font:15px/1.6 var(--mono);tab-size:4}
+.pager{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:16px}
+.pager a{padding:10px 0;font-weight:600}
+footer{border-top:1px solid var(--line);padding-block:20px;color:var(--soft);font-size:15px}
+@media(max-width:700px){.hero .wrap,.groups{grid-template-columns:minmax(0,1fr)}.fig{padding:12px}th,td{font-size:14px;padding-right:10px}td:not(:first-child){font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<div id="home">
+  <header class="hero band"><div class="wrap">
+    <h1>DSA Cheatsheet</h1>
+    <svg viewBox="0 0 600 330" role="img" aria-label="A binary search tree with the path from the root 50 through 30 to 42 highlighted">
+      <g><path class="e" d="M300 45 450 145M150 145 75 255M450 145 375 255M450 145 525 255"/><path class="e on" fill="none" d="M300 45 150 145 225 255"/></g>
+      <g class="on"><circle cx="300" cy="45" r="32"/><circle cx="150" cy="145" r="32"/><circle cx="225" cy="255" r="32"/></g>
+      <circle cx="450" cy="145" r="32"/><circle cx="75" cy="255" r="32"/><circle cx="375" cy="255" r="32"/><circle cx="525" cy="255" r="32"/>
+      <text x="300" y="46">50</text><text x="150" y="146">30</text><text x="450" y="146">70</text><text x="75" y="256">18</text><text x="225" y="256">42</text><text x="375" y="256">61</text><text x="525" y="256">86</text>
+    </svg>
+  </div></header>
+  <div class="band"><div class="wrap">
+    <div class="find" id="find" hidden><input id="q" type="search" placeholder="Search topics" aria-label="Search topics"></div>
+    <div class="groups" id="groups"></div>
+  </div></div>
+</div>
+<article id="topic" hidden></article>
+</main>
+<footer class="band"><div class="wrap">Sagarika Ramesh</div></footer>
+<script src="content.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const GROUPS=[['structures','Data structures'],['algorithms','Algorithms']];
+const SITE='DSA Cheatsheet';
+// Plain text of a topic, used by search
+const plain=t=>[t.title,t.summary,...(t.sections||[]).flatMap(s=>[s.title,s.html.replace(/<[^>]+>/g,' ')])].join(' ').toLowerCase();
+
+function home(){
+  const q=$('q').value.trim().toLowerCase();
+  $('find').hidden=!TOPICS.length;
+  $('groups').innerHTML=GROUPS.map(([g,name])=>{
+    const all=TOPICS.filter(t=>t.group===g),hits=all.filter(t=>plain(t).includes(q));
+    return `<section><h2>${name}</h2>${hits.length
+      ?`<ul>${hits.map(t=>`<li><a href="#${esc(t.id)}"><b>${esc(t.title)}</b><span>${esc(t.summary)}</span></a></li>`).join('')}</ul>`
+      :`<p class="none">${all.length?'No matching topics.':'Topics coming soon.'}</p>`}</section>`}).join('');
+}
+function topic(t){
+  const i=TOPICS.indexOf(t),prev=TOPICS[i-1],next=TOPICS[i+1],c=t.complexity;
+  $('topic').innerHTML=`<header class="top band"><div class="wrap"><a href="#">All topics</a><h1>${esc(t.title)}</h1><p>${esc(t.summary)}</p></div></header>
+  <div class="body band"><div class="wrap">
+  ${t.figure?`<figure class="fig">${t.figure}</figure>`:''}
+  ${(t.sections||[]).map(s=>`<section><h2>${esc(s.title)}</h2>${s.html}</section>`).join('')}
+  ${c?`<section><h2>Complexity</h2><div class="scroll"><table><thead><tr>${c.columns.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${c.rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`:''}
+  ${t.code?.length?`<section><h2>Code</h2>${t.code.map(k=>`<div class="code"><h3>${esc(k.title)}</h3><button type="button">Copy</button><pre tabindex="0"><code>${esc(k.src.trim())}</code></pre></div>`).join('')}</section>`:''}
+  ${prev||next?`<nav class="pager" aria-label="Topics"><span>${prev?`<a href="#${esc(prev.id)}">Previous: ${esc(prev.title)}</a>`:''}</span><span>${next?`<a href="#${esc(next.id)}">Next: ${esc(next.title)}</a>`:''}</span></nav>`:''}
+  </div></div>`;
+}
+function route(){
+  const t=TOPICS.find(t=>t.id===decodeURIComponent(location.hash.slice(1)));
+  $('home').hidden=!!t;$('topic').hidden=!t;
+  document.title=t?`${t.title} | ${SITE}`:SITE;
+  t?topic(t):home();
+  scrollTo(0,0);
+}
+$('q').addEventListener('input',home);
+$('topic').addEventListener('click',async e=>{
+  const b=e.target.closest('.code button');if(!b)return;
+  try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Copied'}catch{b.textContent='Copy failed'}
+  setTimeout(()=>b.textContent='Copy',1500);
+});
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
