@@ -24,7 +24,7 @@ const TOPICS = [
         <li>An index outside 0 to length − 1 is out of range. Most out of range bugs are off by one.</li>
         <li>Python, Java and C# stop with an error.</li>
         <li>JavaScript gives <code>undefined</code>.</li>
-        <li>C++ square brackets give undefined behavior.</li>
+        <li>C++ square brackets give undefined behavior. One exception: reading a <code>std::string</code> at index = length gives a null character.</li>
         <li>Python exception: −1 to −length are valid and count back from the end, so <code>items[-1]</code> is the last item.</li>
       </ul>` },
       { title: 'Looping', html: `<ul>
@@ -37,5 +37,34 @@ const TOPICS = [
         <li>To build a string one piece at a time, collect the pieces and join them once, or use a string builder.</li>
       </ul>` },
     ],
+  },
+  {
+    id: 'big-o',
+    group: 'algorithms',
+    title: 'Big O',
+    summary: 'Count the steps to see how the work grows with n.',
+    figure: `<svg viewBox="0 0 640 325" role="img" aria-label="Grid of i and j for n = 5. The highlighted cells, where j is greater than i, are the comparisons: 4, 3, 2, 1 and 0 per row, 10 in total.">
+      <text x="80" y="80">i = 0</text><text x="150" y="38">j = 0</text><text x="520" y="80">4</text><rect class="node" x="120" y="60" width="60" height="40"/><rect class="hot" x="180" y="60" width="60" height="40"/><rect class="hot" x="240" y="60" width="60" height="40"/><rect class="hot" x="300" y="60" width="60" height="40"/><rect class="hot" x="360" y="60" width="60" height="40"/>
+      <text x="80" y="120">i = 1</text><text x="210" y="38">j = 1</text><text x="520" y="120">3</text><rect class="node" x="120" y="100" width="60" height="40"/><rect class="node" x="180" y="100" width="60" height="40"/><rect class="hot" x="240" y="100" width="60" height="40"/><rect class="hot" x="300" y="100" width="60" height="40"/><rect class="hot" x="360" y="100" width="60" height="40"/>
+      <text x="80" y="160">i = 2</text><text x="270" y="38">j = 2</text><text x="520" y="160">2</text><rect class="node" x="120" y="140" width="60" height="40"/><rect class="node" x="180" y="140" width="60" height="40"/><rect class="node" x="240" y="140" width="60" height="40"/><rect class="hot" x="300" y="140" width="60" height="40"/><rect class="hot" x="360" y="140" width="60" height="40"/>
+      <text x="80" y="200">i = 3</text><text x="330" y="38">j = 3</text><text x="520" y="200">1</text><rect class="node" x="120" y="180" width="60" height="40"/><rect class="node" x="180" y="180" width="60" height="40"/><rect class="node" x="240" y="180" width="60" height="40"/><rect class="node" x="300" y="180" width="60" height="40"/><rect class="hot" x="360" y="180" width="60" height="40"/>
+      <text x="80" y="240">i = 4</text><text x="390" y="38">j = 4</text><text x="520" y="240">0</text><rect class="node" x="120" y="220" width="60" height="40"/><rect class="node" x="180" y="220" width="60" height="40"/><rect class="node" x="240" y="220" width="60" height="40"/><rect class="node" x="300" y="220" width="60" height="40"/><rect class="node" x="360" y="220" width="60" height="40"/>
+      <text x="520" y="38">comparisons</text><text x="320" y="295">4 + 3 + 2 + 1 + 0 = 5 × 4 / 2 = 10</text>
+    </svg>`,
+    sections: [
+      { title: 'Comparing every pair', html: `<ul>
+        <li>With n numbers, the first row has n − 1 comparisons, the next has n − 2, and so on down to 1.</li>
+        <li>Adding those up gives n × (n − 1) / 2.</li>
+        <li>Big O keeps only the fastest growing part and drops constants, so this is <code>O(n²)</code>.</li>
+      </ul>` },
+    ],
+    code: [{ title: 'Python: count equal pairs', src: String.raw`
+n = len(nums)
+count = 0
+for i in range(n):
+    for j in range(i + 1, n):
+        if nums[i] == nums[j]:
+            count += 1
+` }],
   },
 ];

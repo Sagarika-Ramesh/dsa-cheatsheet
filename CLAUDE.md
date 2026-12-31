@@ -34,6 +34,8 @@ Don't mix their styles. Sagarika supplies the content: don't add topics Sagarika
 ## Steps
 
 1. `git pull`, then add the topic to `TOPICS`.
-2. Run any code sample, and check complexity claims, before publishing.
+2. Always fact-check before publishing: every claim, including Sagarika's own notes. Run every code sample and
+   test language behavior by running it where possible; otherwise check the official docs. Check complexity claims.
+   Correct mistakes and missing exceptions on the page, and tell Sagarika what changed and what couldn't be checked.
 3. Check with `python3 -m http.server`: home list, search, topic page, 375px width, light and dark.
 4. Commit, push to `main`, and check the live link once Pages rebuilds.
