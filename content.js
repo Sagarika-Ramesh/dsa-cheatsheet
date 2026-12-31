@@ -1,4 +1,41 @@
 // All site content lives here. See CLAUDE.md for the topic format.
 // Topics appear in the order listed.
 const TOPICS = [
+  {
+    id: 'array-string-indices',
+    group: 'structures',
+    title: 'Array and string indices',
+    summary: 'An index is a distance from the start, so the first item is at index 0 and the last is at length − 1.',
+    figure: `<svg viewBox="0 0 640 230" role="img" aria-label="An array of five 4-byte items starting at address 100. Index 3 is at address 112. Index 5 is out of range.">
+      <rect class="node" x="70" y="60" width="90" height="70"/><text x="115" y="95">7</text><text x="115" y="35">0</text><text x="115" y="155">100</text>
+      <rect class="node" x="160" y="60" width="90" height="70"/><text x="205" y="95">2</text><text x="205" y="35">1</text><text x="205" y="155">104</text>
+      <rect class="node" x="250" y="60" width="90" height="70"/><text x="295" y="95">9</text><text x="295" y="35">2</text><text x="295" y="155">108</text>
+      <rect class="hot" x="340" y="60" width="90" height="70"/><text class="onhot" x="385" y="95">4</text><text x="385" y="35">3</text><text x="385" y="155">112</text>
+      <rect class="node" x="430" y="60" width="90" height="70"/><text x="475" y="95">5</text><text x="475" y="35">4</text><text x="475" y="155">116</text>
+      <rect class="edge" stroke-dasharray="6 6" x="520" y="60" width="90" height="70"/><text x="565" y="35">5</text><text x="565" y="85">out of</text><text x="565" y="106">range</text>
+      <text x="32" y="35">index</text><text x="32" y="95">item</text><text x="32" y="155">addr.</text><text x="320" y="205">address of index 3 = 100 + 3 × 4 = 112</text>
+    </svg>`,
+    sections: [
+      { title: 'How arrays are stored', html: `<ul>
+        <li>An array stores its items side by side in one block of memory, and remembers where the block starts and how long it is.</li>
+        <li>Reading or writing by index is one address calculation, so it takes the same time for any index and any length.</li>
+      </ul>` },
+      { title: 'Out of range', html: `<ul>
+        <li>An index outside 0 to length − 1 is out of range. Most out of range bugs are off by one.</li>
+        <li>Python, Java and C# stop with an error.</li>
+        <li>JavaScript gives <code>undefined</code>.</li>
+        <li>C++ square brackets give undefined behavior.</li>
+        <li>Python exception: −1 to −length are valid and count back from the end, so <code>items[-1]</code> is the last item.</li>
+      </ul>` },
+      { title: 'Looping', html: `<ul>
+        <li>Loop by value when you only need the items.</li>
+        <li>Loop by index when positions matter or you need to change the array.</li>
+      </ul>` },
+      { title: 'Strings', html: `<ul>
+        <li>Strings follow the same indexing rules.</li>
+        <li>They're immutable in Python, JavaScript, TypeScript, Java and C#, and mutable in C++.</li>
+        <li>To build a string one piece at a time, collect the pieces and join them once, or use a string builder.</li>
+      </ul>` },
+    ],
+  },
 ];
