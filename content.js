@@ -151,7 +151,13 @@ for i in range(n):
       { title: 'Searching or jumping', html: `<ul>
         <li>To find something in an unsorted list, you check items one at a time. The longer the list, the longer it can take.</li>
         <li>A hash map turns the key into a slot number and goes to that slot, so there's no list to walk through.</li>
-        <li>Exception: two keys can land in the same slot. That's usually rare, but if it keeps happening, a lookup slows down to <code>O(n)</code>.</li>
+        <li>Looking up, adding and removing a key are all <code>O(1)</code> on average, so the size of the map barely matters.</li>
+        <li>It's only an average because two keys can land in the same slot, called a collision. If that keeps happening, a lookup slows down to <code>O(n)</code>.</li>
+      </ul>` },
+      { title: 'What can be a key', html: `<ul>
+        <li>Use values that can't change, such as numbers and strings. The slot comes from the key, so a key that changed would point to a different slot and its value would be lost.</li>
+        <li>In Python, a tuple works if everything inside it can also be a key: <code>(1, 2)</code> is fine, but <code>(1, [2])</code> isn't.</li>
+        <li>Python won't accept a list, dict or set as a key. You get <code>TypeError: unhashable type</code>.</li>
       </ul>` },
       { title: 'Two common patterns', html: `<ul>
         <li>Counting: save how many times each item has appeared.</li>
