@@ -187,6 +187,12 @@ for i in range(n):
         <li>A set has no positions, so <code>names[0]</code> is an error. Don't rely on the order of its items.</li>
         <li>Write an empty set as <code>set()</code>, because <code>{}</code> makes an empty dict.</li>
       </ul>` },
+      { title: 'List, set or hash map', html: `<div class="scroll"><table><thead><tr><th>Structure</th><th>Holds</th><th>Is it in there?</th></tr></thead><tbody>
+        <tr><td>List</td><td>Items in order, repeats allowed</td><td>O(n), looks through the items</td></tr>
+        <tr><td>Set</td><td>Each item once, no positions</td><td>O(1) on average</td></tr>
+        <tr><td>Hash map</td><td>Each key once, with a value</td><td>Key: O(1) on average<br>Value: O(n)</td></tr>
+      </tbody></table></div>
+      <p>In a dict, <code>x in d</code> checks the keys. To check the values, write <code>x in d.values()</code>, which looks through them one at a time.</p>` },
     ],
     complexity: {
       columns: ['Operation', 'Average', 'Worst'],
