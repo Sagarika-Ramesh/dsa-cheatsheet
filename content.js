@@ -83,6 +83,8 @@ const TOPICS = [
         <li>A log counts divisions: how many times you can divide a number by the base before you reach 1.</li>
         <li>Base 2: 16 → 8 → 4 → 2 → 1 is 4 divisions, so log₂ 16 = 4.</li>
         <li>Base 10: 1,000 → 100 → 10 → 1 is 3 divisions, so log₁₀ 1,000 = 3.</li>
+        <li>A log undoes a power: 2³ = 8, so log₂ 8 = 3. The power starts with the 3 and gives 8; the log starts with the 8 and gives 3.</li>
+        <li>Multiplying goes up, 1 → 2 → 4 → 8, and dividing comes back down, 8 → 4 → 2 → 1. Both take 3 steps.</li>
         <li>If the divisions don't land exactly on 1, the log is a decimal: log₂ 10 is about 3.32.</li>
         <li>Big O leaves the base out. Base 2 is always about 3.32 times base 10, and that's a constant multiplier.</li>
       </ul>` },
