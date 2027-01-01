@@ -200,6 +200,13 @@ for i in range(n):
         <li>Counting and comparing takes <code>O(n)</code> on average, where n is the total number of letters.</li>
         <li>Capitals and spaces count as different characters, so clean the text first if they shouldn't matter.</li>
       </ul>` },
+      { title: 'Remembering what you\'ve seen', html: `<ul>
+        <li>Save each item as you pass it. Later items can then check against everything before them without a second loop.</li>
+        <li>If you only need to know whether a value came up before, a set is enough. To know more, such as where it was, use a dict: <code>seen[value] = index</code>.</li>
+        <li>Check first, then add. If you add first, every item finds itself and looks like a repeat.</li>
+        <li>Finding a repeat this way takes <code>O(n)</code> time on average. Comparing every pair takes <code>O(n²)</code>.</li>
+        <li>The cost is memory: the set can grow to hold all n items.</li>
+      </ul>` },
     ],
     complexity: {
       columns: ['Operation', 'Average', 'Worst'],
@@ -214,6 +221,14 @@ def count_letters(word):
 
 def is_anagram(a, b):
     return count_letters(a) == count_letters(b)
+` }, { title: 'Python: is there a repeat?', src: String.raw`
+def has_repeat(items):
+    seen = set()
+    for item in items:
+        if item in seen:
+            return True
+        seen.add(item)
+    return False
 ` }],
   },
 ];
