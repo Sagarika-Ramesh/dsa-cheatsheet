@@ -168,6 +168,18 @@ for i in range(n):
         <li><code>set</code> holds keys with no values, as in <code>{"ana", "raj"}</code>. Use it when you only need to know if something is there.</li>
         <li><code>{}</code> is an empty dict. An empty set is <code>set()</code>.</li>
       </ul>` },
+      { title: 'Dict operations', html: `<div class="scroll"><table><thead><tr><th>Task</th><th>Python</th><th>Average cost</th></tr></thead><tbody>
+        <tr><td>Save or replace a value</td><td>d[key] = value</td><td>O(1)</td></tr>
+        <tr><td>Get a value, key must exist</td><td>d[key]</td><td>O(1)</td></tr>
+        <tr><td>Get a value, or a fallback</td><td>d.get(key, default)</td><td>O(1)</td></tr>
+        <tr><td>See if a key exists</td><td>key in d</td><td>O(1)</td></tr>
+        <tr><td>Delete a key</td><td>del d[key]</td><td>O(1)</td></tr>
+        <tr><td>Loop over all pairs</td><td>for k, v in d.items():</td><td>O(n)</td></tr>
+      </tbody></table></div>
+      <ul>
+        <li><code>d[key]</code> and <code>del d[key]</code> raise a <code>KeyError</code> if the key is missing.</li>
+        <li><code>d.get(key)</code> with no fallback gives <code>None</code> for a missing key. It never adds the key.</li>
+      </ul>` },
     ],
     complexity: {
       columns: ['Operation', 'Average', 'Worst'],
