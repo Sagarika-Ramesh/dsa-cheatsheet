@@ -57,6 +57,12 @@ const TOPICS = [
         <li>Adding those up gives n × (n − 1) / 2.</li>
         <li>Big O keeps only the fastest growing part and drops constants, so this is <code>O(n²)</code>.</li>
       </ul>` },
+      { title: 'Two loops', html: `<ul>
+        <li>Two loops don't always mean n². It depends on whether one is inside the other.</li>
+        <li>One after the other: n + n = 2n steps, which is <code>O(n)</code>.</li>
+        <li>One inside the other, each running n times: n × n steps, which is <code>O(n²)</code>.</li>
+        <li>Exception: if the inner loop runs a fixed number of times, such as 3, that's 3n steps, which is still <code>O(n)</code>.</li>
+      </ul>` },
     ],
     code: [{ title: 'Python: count equal pairs', src: String.raw`
 n = len(nums)
