@@ -79,6 +79,13 @@ const TOPICS = [
         <li>For example, 4n² + 7n + 20 stays at or below 5n² for every n from 10 up.</li>
         <li>It describes growth, not running time. Two <code>O(n²)</code> programs can take very different times on the same input.</li>
       </ul>` },
+      { title: 'What log means', html: `<ul>
+        <li>A log counts divisions: how many times you can divide a number by the base before you reach 1.</li>
+        <li>Base 2: 16 → 8 → 4 → 2 → 1 is 4 divisions, so log₂ 16 = 4.</li>
+        <li>Base 10: 1,000 → 100 → 10 → 1 is 3 divisions, so log₁₀ 1,000 = 3.</li>
+        <li>If the divisions don't land exactly on 1, the log is a decimal: log₂ 10 is about 3.32.</li>
+        <li>Big O leaves the base out. Base 2 is always about 3.32 times base 10, and that's a constant multiplier.</li>
+      </ul>` },
       { title: 'How they compare', html: `<figure class="fig"><svg style="max-width:520px;min-width:0" viewBox="0 0 430 345" role="img" aria-label="Line graph of time in steps against n from 1 to 20. O(1) and O(log n) stay near the bottom, O(n) rises steadily to 20, O(n log n) curves up to 86, and O(n²) passes 100 at n = 10.">
           <path class="edge" style="stroke-width:1;opacity:1" d="M45 290H320"/><text x="36" y="290" style="text-anchor:end">0</text>
           <path class="edge" style="stroke-width:1;opacity:0.35" d="M45 160H320"/><text x="36" y="160" style="text-anchor:end">50</text>
