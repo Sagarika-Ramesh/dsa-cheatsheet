@@ -80,6 +80,16 @@ const TOPICS = [
         <li>It describes growth, not running time. Two <code>O(n²)</code> programs can take very different times on the same input.</li>
       </ul>` },
     ],
+    complexity: {
+      columns: ['Big O', 'Name', 'Pattern', 'Example'],
+      rows: [
+        ['O(1)', 'Constant', 'Same number of steps for any n', 'Read nums[i]; find a key in a hash map (on average, O(n) at worst)'],
+        ['O(log\u00a0n)', 'Logarithmic', 'Each step halves what is left', 'Binary search in a sorted array'],
+        ['O(n)', 'Linear', 'Visit each item once', 'Add up a list of numbers'],
+        ['O(n\u00a0log\u00a0n)', 'Linearithmic', 'About log n rounds, each touching all n items', 'Merge sort'],
+        ['O(n²)', 'Quadratic', 'Compare each item with every other', 'Count equal pairs (code below)'],
+      ],
+    },
     code: [{ title: 'Python: count equal pairs', src: String.raw`
 n = len(nums)
 count = 0
