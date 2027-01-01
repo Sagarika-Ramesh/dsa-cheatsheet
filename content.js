@@ -193,10 +193,27 @@ for i in range(n):
         <tr><td>Hash map</td><td>Each key once, with a value</td><td>Key: O(1) on average<br>Value: O(n)</td></tr>
       </tbody></table></div>
       <p>In a dict, <code>x in d</code> checks the keys. To check the values, write <code>x in d.values()</code>, which looks through them one at a time.</p>` },
+      { title: 'Comparing two dicts', html: `<ul>
+        <li><code>d1 == d2</code> is true when both have the same keys with the same values. The order they were added in doesn't matter.</li>
+        <li>This is a common way to check for anagrams: count the letters in each word, then compare the two dicts.</li>
+        <li><code>"listen"</code> and <code>"silent"</code> match. <code>"aab"</code> and <code>"abb"</code> don't: same letters, different counts.</li>
+        <li>Counting and comparing takes <code>O(n)</code> on average, where n is the total number of letters.</li>
+        <li>Capitals and spaces count as different characters, so clean the text first if they shouldn't matter.</li>
+      </ul>` },
     ],
     complexity: {
       columns: ['Operation', 'Average', 'Worst'],
       rows: [['Hash map: look up, add or remove a key', 'O(1)', 'O(n)'], ['Unsorted list: find an item', 'O(n)', 'O(n)']],
     },
+    code: [{ title: 'Python: anagram check', src: String.raw`
+def count_letters(word):
+    counts = {}
+    for letter in word:
+        counts[letter] = counts.get(letter, 0) + 1
+    return counts
+
+def is_anagram(a, b):
+    return count_letters(a) == count_letters(b)
+` }],
   },
 ];
