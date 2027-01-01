@@ -63,6 +63,12 @@ const TOPICS = [
         <li>One inside the other, each running n times: n × n steps, which is <code>O(n²)</code>.</li>
         <li>Exception: if the inner loop runs a fixed number of times, such as 3, that's 3n steps, which is still <code>O(n)</code>.</li>
       </ul>` },
+      { title: 'Multiplier or growth', html: `<ul>
+        <li>Whether you count n + 2 or 2n + 2, both almost exactly double when a large n doubles. At n = 1,000, n + 2 goes from 1,002 to 2,002.</li>
+        <li>Choices like "should the for line count?" only change the fixed multiplier or add a constant, never how the count grows.</li>
+        <li>A difference in the multiplier is something a faster computer can fix. A difference in how the count grows is not.</li>
+        <li>When n goes from a thousand to a million, an n² algorithm does a million times more work. Upgrading your computer won't make it a million times faster, and a larger n would outgrow any speedup.</li>
+      </ul>` },
     ],
     code: [{ title: 'Python: count equal pairs', src: String.raw`
 n = len(nums)
