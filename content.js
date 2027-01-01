@@ -69,6 +69,11 @@ const TOPICS = [
         <li>A difference in the multiplier is something a faster computer can fix. A difference in how the count grows is not.</li>
         <li>When n goes from a thousand to a million, an n² algorithm does a million times more work. Upgrading your computer won't make it a million times faster, and a larger n would outgrow any speedup.</li>
       </ul>` },
+      { title: 'Simplifying to Big O', html: `<p>Take a count of 4n² + 7n + 20 steps.</p>
+      <ol>
+        <li>Find the term that outgrows the others and delete the rest: 4n² + 7n + 20 becomes 4n². At n = 1,000, that term is already 99.8% of the total.</li>
+        <li>Remove the number in front: 4n² becomes n², so the code is <code>O(n²)</code>.</li>
+      </ol>` },
     ],
     code: [{ title: 'Python: count equal pairs', src: String.raw`
 n = len(nums)
