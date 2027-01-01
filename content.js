@@ -79,6 +79,25 @@ const TOPICS = [
         <li>For example, 4n² + 7n + 20 stays at or below 5n² for every n from 10 up.</li>
         <li>It describes growth, not running time. Two <code>O(n²)</code> programs can take very different times on the same input.</li>
       </ul>` },
+      { title: 'How they compare', html: `<figure class="fig"><svg style="max-width:520px;min-width:0" viewBox="0 0 430 345" role="img" aria-label="Line graph of time in steps against n from 1 to 20. O(1) and O(log n) stay near the bottom, O(n) rises steadily to 20, O(n log n) curves up to 86, and O(n²) passes 100 at n = 10.">
+          <path class="edge" style="stroke-width:1;opacity:1" d="M45 290H320"/><text x="36" y="290" style="text-anchor:end">0</text>
+          <path class="edge" style="stroke-width:1;opacity:0.35" d="M45 160H320"/><text x="36" y="160" style="text-anchor:end">50</text>
+          <path class="edge" style="stroke-width:1;opacity:0.35" d="M45 30H320"/><text x="36" y="30" style="text-anchor:end">100</text><text x="45" y="308">0</text><text x="113.75" y="308">5</text><text x="182.5" y="308">10</text><text x="251.25" y="308">15</text><text x="320" y="308">20</text>
+          <text x="182" y="332">n (input size)</text><text x="45" y="10" style="text-anchor:start">Time (steps)</text>
+          <path fill="none" stroke-width="3" stroke-linejoin="round" style="stroke:light-dark(#2a78d6,#3987e5)" d="M58.8 287.4 320.0 287.4"/><text x="328" y="283" style="text-anchor:start">O(1)</text>
+          <path fill="none" stroke-width="3" stroke-linejoin="round" style="stroke:light-dark(#12906a,#199e70)" d="M58.8 290.0 65.3 288.5 71.8 287.5 78.3 286.7 84.9 286.0 91.4 285.4 97.9 284.9 104.5 284.5 111.0 284.1 117.5 283.8 124.1 283.4 130.6 283.1 137.1 282.9 143.7 282.6 150.2 282.4 156.7 282.1 163.2 281.9 169.8 281.7 176.3 281.5 182.8 281.4 189.4 281.2 195.9 281.0 202.4 280.9 209.0 280.7 215.5 280.6 222.0 280.4 228.6 280.3 235.1 280.1 241.6 280.0 248.2 279.9 254.7 279.8 261.2 279.7 267.8 279.6 274.3 279.4 280.8 279.3 287.3 279.2 293.9 279.1 300.4 279.0 306.9 278.9 313.5 278.9 320.0 278.8"/><text x="328" y="260" style="text-anchor:start">O(log n)</text>
+          <path fill="none" stroke-width="3" stroke-linejoin="round" style="stroke:light-dark(#b97d00,#c98500)" d="M58.8 287.4 320.0 238.0"/><text x="328" y="236" style="text-anchor:start">O(n)</text>
+          <path fill="none" stroke-width="3" stroke-linejoin="round" style="stroke:light-dark(#d6508a,#d55181)" d="M58.8 290.0 65.3 287.8 71.8 285.1 78.3 281.9 84.9 278.4 91.4 274.6 97.9 270.5 104.5 266.2 111.0 261.8 117.5 257.1 124.1 252.3 130.6 247.3 137.1 242.2 143.7 237.0 150.2 231.6 156.7 226.2 163.2 220.6 169.8 214.9 176.3 209.2 182.8 203.3 189.4 197.4 195.9 191.4 202.4 185.3 209.0 179.1 215.5 172.9 222.0 166.6 228.6 160.2 235.1 153.8 241.6 147.3 248.2 140.8 254.7 134.1 261.2 127.5 267.8 120.8 274.3 114.0 280.8 107.2 287.3 100.3 293.9 93.4 300.4 86.4 306.9 79.4 313.5 72.4 320.0 65.3"/><text x="328" y="65" style="text-anchor:start">O(n log n)</text>
+          <path fill="none" stroke-width="3" stroke-linejoin="round" style="stroke:light-dark(#d9541a,#d95926)" d="M58.8 287.4 61.8 286.1 64.9 284.5 68.0 282.7 71.1 280.6 74.2 278.3 77.3 275.6 80.4 272.8 83.5 269.6 86.6 266.2 89.7 262.5 92.8 258.6 95.9 254.4 99.0 249.9 102.1 245.2 105.2 240.2 108.2 235.0 111.3 229.5 114.4 223.7 117.5 217.7 120.6 211.3 123.7 204.8 126.8 198.0 129.9 190.9 133.0 183.5 136.1 175.9 139.2 168.0 142.3 159.9 145.4 151.4 148.5 142.8 151.6 133.8 154.7 124.6 157.8 115.2 160.8 105.5 163.9 95.5 167.0 85.2 170.1 74.7 173.2 63.9 176.3 52.9 179.4 41.6 182.5 30.0"/><text x="138" y="42">O(n²)</text>
+        </svg></figure>
+        <p>Steps at larger sizes (log is base 2, rounded):</p>
+        <div class="scroll"><table><thead><tr><th>Big O</th><th>n = 10</th><th>n = 100</th><th>n = 1,000</th></tr></thead><tbody>
+          <tr><td>O(1)</td><td>1</td><td>1</td><td>1</td></tr>
+          <tr><td>O(log&nbsp;n)</td><td>3</td><td>7</td><td>10</td></tr>
+          <tr><td>O(n)</td><td>10</td><td>100</td><td>1,000</td></tr>
+          <tr><td>O(n&nbsp;log&nbsp;n)</td><td>33</td><td>664</td><td>9,966</td></tr>
+          <tr><td>O(n²)</td><td>100</td><td>10,000</td><td>1,000,000</td></tr>
+        </tbody></table></div>` },
     ],
     complexity: {
       columns: ['Big O', 'Name', 'Pattern', 'Example'],
