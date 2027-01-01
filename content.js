@@ -165,8 +165,7 @@ for i in range(n):
       </ul>` },
       { title: 'In Python', html: `<ul>
         <li><code>dict</code> is the hash map: each key has a value, as in <code>{"ana": 31}</code>.</li>
-        <li><code>set</code> holds keys with no values, as in <code>{"ana", "raj"}</code>. Use it when you only need to know if something is there.</li>
-        <li><code>{}</code> is an empty dict. An empty set is <code>set()</code>.</li>
+        <li><code>set</code> is the version with keys and no values.</li>
       </ul>` },
       { title: 'Dict operations', html: `<div class="scroll"><table><thead><tr><th>Task</th><th>Python</th><th>Average cost</th></tr></thead><tbody>
         <tr><td>Save or replace a value</td><td>d[key] = value</td><td>O(1)</td></tr>
@@ -179,6 +178,14 @@ for i in range(n):
       <ul>
         <li><code>d[key]</code> and <code>del d[key]</code> raise a <code>KeyError</code> if the key is missing.</li>
         <li><code>d.get(key)</code> with no fallback gives <code>None</code> for a missing key. It never adds the key.</li>
+      </ul>` },
+      { title: 'Sets', html: `<ul>
+        <li>Use a set when yes or no is enough, such as "has this come up already?"</li>
+        <li>It's a hash map without the values: <code>{"ana", "raj"}</code>. Checking <code>"ana" in names</code> is <code>O(1)</code> on average, the same as a dict.</li>
+        <li>Each item is kept once. <code>names.add("ana")</code> does nothing if it's already there, and <code>set([4, 4, 2])</code> leaves just 4 and 2.</li>
+        <li>Items follow the same rules as keys, so a list can't go in a set.</li>
+        <li>A set has no positions, so <code>names[0]</code> is an error. Don't rely on the order of its items.</li>
+        <li>Write an empty set as <code>set()</code>, because <code>{}</code> makes an empty dict.</li>
       </ul>` },
     ],
     complexity: {
