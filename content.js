@@ -74,6 +74,11 @@ const TOPICS = [
         <li>Find the term that outgrows the others and delete the rest: 4n² + 7n + 20 becomes 4n². At n = 1,000, that term is already 99.8% of the total.</li>
         <li>Remove the number in front: 4n² becomes n², so the code is <code>O(n²)</code>.</li>
       </ol>` },
+      { title: 'What O(n²) means', html: `<ul>
+        <li>It's a ceiling: past some size of n, the step count never goes above a constant times n².</li>
+        <li>For example, 4n² + 7n + 20 stays at or below 5n² for every n from 10 up.</li>
+        <li>It describes growth, not running time. Two <code>O(n²)</code> programs can take very different times on the same input.</li>
+      </ul>` },
     ],
     code: [{ title: 'Python: count equal pairs', src: String.raw`
 n = len(nums)
