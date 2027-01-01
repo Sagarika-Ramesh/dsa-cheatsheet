@@ -127,4 +127,45 @@ for i in range(n):
             count += 1
 ` }],
   },
+  {
+    id: 'hash-map',
+    group: 'structures',
+    title: 'Hash map',
+    summary: 'Save a value under a key and get it back in about the same time, however much you have saved.',
+    figure: `<svg viewBox="0 0 640 240" role="img" aria-label="The key ana goes through a hash function, which picks slot 2 of 5. That slot holds the key ana and its value, 31.">
+      <rect class="node" x="440" y="20" width="170" height="36"/><text x="422" y="38">0</text>
+      <rect class="node" x="440" y="56" width="170" height="36"/><text x="422" y="74">1</text>
+      <rect class="hot" x="440" y="92" width="170" height="36"/><text x="422" y="110">2</text><text class="onhot" x="525" y="110">ana → 31</text>
+      <rect class="node" x="440" y="128" width="170" height="36"/><text x="422" y="146">3</text>
+      <rect class="node" x="440" y="164" width="170" height="36"/><text x="422" y="182">4</text><text x="525" y="182">raj → 27</text>
+      <rect class="node" x="20" y="84" width="100" height="52"/><text x="70" y="110">"ana"</text><text x="70" y="62">key</text>
+      <rect class="node" x="190" y="84" width="150" height="52"/><text x="265" y="110">hash function</text>
+      <path class="edge" d="M122 110H184M176 103l8 7-8 7M342 110H404M396 103l8 7-8 7"/>
+      <text x="265" y="62">picks the slot</text><text x="525" y="222">slots</text>
+    </svg>`,
+    sections: [
+      { title: 'Why it matters', html: `<ul>
+        <li>It's one of the most useful structures for coding interviews. Many problems get easier when you save what you've already worked out.</li>
+        <li>When you're stuck, ask what you could save on this pass so you don't have to search for it later.</li>
+      </ul>` },
+      { title: 'Searching or jumping', html: `<ul>
+        <li>To find something in an unsorted list, you check items one at a time. The longer the list, the longer it can take.</li>
+        <li>A hash map turns the key into a slot number and goes to that slot, so there's no list to walk through.</li>
+        <li>Exception: two keys can land in the same slot. That's usually rare, but if it keeps happening, a lookup slows down to <code>O(n)</code>.</li>
+      </ul>` },
+      { title: 'Two common patterns', html: `<ul>
+        <li>Counting: save how many times each item has appeared.</li>
+        <li>Remembering: save what you've seen, then check each new item against it.</li>
+      </ul>` },
+      { title: 'In Python', html: `<ul>
+        <li><code>dict</code> is the hash map: each key has a value, as in <code>{"ana": 31}</code>.</li>
+        <li><code>set</code> holds keys with no values, as in <code>{"ana", "raj"}</code>. Use it when you only need to know if something is there.</li>
+        <li><code>{}</code> is an empty dict. An empty set is <code>set()</code>.</li>
+      </ul>` },
+    ],
+    complexity: {
+      columns: ['Operation', 'Average', 'Worst'],
+      rows: [['Hash map: look up, add or remove a key', 'O(1)', 'O(n)'], ['Unsorted list: find an item', 'O(n)', 'O(n)']],
+    },
+  },
 ];
