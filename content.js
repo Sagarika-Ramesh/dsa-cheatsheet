@@ -241,6 +241,13 @@ for i in range(n):
         <li>You pay for the speed with memory. <a href="#two-sum">Two Sum</a> can end up saving nearly every number, which is <code>O(n)</code> extra space, to get from <code>O(n²)</code> time down to <code>O(n)</code>.</li>
         <li>That's usually worth it, but mention the trade in case memory is tight.</li>
       </ul>` },
+      { title: 'Recap', html: `<ul>
+        <li>Finding a value in an unsorted list means looking through it: <code>O(n)</code>. A hash map works out the slot from the key: <code>O(1)</code> on average.</li>
+        <li>Need a value for each key? Use a hash map. Only need to know if something is there? Use a set.</li>
+        <li>To count: <code>counts[x] = counts.get(x, 0) + 1</code>.</li>
+        <li>To spot repeats or pairs: check what you've saved first, then save the current item.</li>
+        <li>Pick keys that can't change: numbers, strings, or tuples of those.</li>
+      </ul>` },
     ],
     complexity: {
       columns: ['Operation', 'Average', 'Worst'],
