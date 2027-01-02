@@ -231,4 +231,47 @@ def has_repeat(items):
     return False
 ` }],
   },
+  {
+    id: 'two-sum',
+    group: 'algorithms',
+    title: 'Two Sum',
+    summary: 'Find the positions of two numbers in a list that add up to a target.',
+    figure: `<svg viewBox="0 0 640 240" role="img" aria-label="The list 4, 1, 9, 7 with target 11. The numbers need 7, 10, 2 and 4. At 7, the needed 4 was already seen at index 0, so the answer is 0 and 3.">
+      <text x="175" y="28">0</text><rect class="hot" x="120" y="50" width="110" height="60"/><text class="onhot" x="175" y="81">4</text><text x="175" y="138">7</text><text x="175" y="172">no</text>
+      <text x="285" y="28">1</text><rect class="node" x="230" y="50" width="110" height="60"/><text x="285" y="81">1</text><text x="285" y="138">10</text><text x="285" y="172">no</text>
+      <text x="395" y="28">2</text><rect class="node" x="340" y="50" width="110" height="60"/><text x="395" y="81">9</text><text x="395" y="138">2</text><text x="395" y="172">no</text>
+      <text x="505" y="28">3</text><rect class="hot" x="450" y="50" width="110" height="60"/><text class="onhot" x="505" y="81">7</text><text x="505" y="138">4</text><text x="505" y="172">yes, at 0</text>
+      <text x="60" y="28">index</text><text x="60" y="81">value</text><text x="60" y="138">needs</text><text x="60" y="172">seen?</text><text x="320" y="220">4 + 7 = 11, so the answer is [0, 3]</text>
+    </svg>`,
+    sections: [
+      { title: 'The slow way', html: `<ul>
+        <li>Test every pair with one loop inside another.</li>
+        <li>It works, but with n numbers that's up to n × (n − 1) / 2 checks, which is <code>O(n²)</code>. <a href="#big-o">Big O</a> shows where that count comes from.</li>
+      </ul>` },
+      { title: 'The fast way', html: `<ul>
+        <li>At each number, work out the one partner that would finish the sum: <code>target - value</code>.</li>
+        <li>Then you only need to know if you've passed that partner, and at which index.</li>
+        <li>Keep a <a href="#hash-map">hash map</a> from each number to its index, and one lookup gives you both.</li>
+      </ul>` },
+      { title: 'Watch out for', html: `<ul>
+        <li>Look for the partner before saving the current number. Otherwise, with a target of 8, a single 4 would pair with itself.</li>
+        <li>The two positions must be different, but the values can be equal: <code>[4, 4]</code> with a target of 8 gives <code>[0, 1]</code>.</li>
+        <li>Decide what to return when no pair works. The code below returns an empty list.</li>
+      </ul>` },
+    ],
+    complexity: {
+      columns: ['Method', 'Time', 'Extra memory'],
+      rows: [['Every pair', 'O(n²)', 'O(1)'], ['Hash map', 'O(n) on average', 'O(n)']],
+    },
+    code: [{ title: 'Python: hash map', src: String.raw`
+def two_sum(nums, target):
+    seen = {}
+    for i, value in enumerate(nums):
+        partner = target - value
+        if partner in seen:
+            return [seen[partner], i]
+        seen[value] = i
+    return []
+` }],
+  },
 ];
