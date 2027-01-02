@@ -221,6 +221,17 @@ for i in range(n):
         <tr><td>JavaScript</td><td>undefined, and adding 1 gives NaN</td></tr>
         <tr><td>C++ [ ]</td><td>Adds the key with 0 and carries on</td></tr>
       </tbody></table></div>` },
+      { title: 'Common mistakes', html: `<div class="scroll"><table><thead><tr><th>Mistake</th><th>Result</th><th>Fix</th></tr></thead><tbody>
+        <tr><td style="font-family:inherit">Reading a missing key</td><td style="font-family:inherit">An error or a wrong count, depending on the language (table above)</td><td style="font-family:inherit">Give a default, or check for the key first</td></tr>
+        <tr><td style="font-family:inherit">Using a list as a key</td><td style="font-family:inherit">Python raises a <code>TypeError</code>; other languages may lose track of the entry</td><td style="font-family:inherit">Use a string, number or tuple</td></tr>
+        <tr><td style="font-family:inherit">Saving before checking in <a href="#two-sum">Two Sum</a></td><td style="font-family:inherit">A number that is half the target pairs with itself</td><td style="font-family:inherit">Look for the partner, then save</td></tr>
+        <tr><td style="font-family:inherit">Checking <code>x in some_list</code> inside a loop</td><td style="font-family:inherit">Up to <code>O(n²)</code> when the list grows with the input</td><td style="font-family:inherit">Turn the list into a set once, before the loop</td></tr>
+      </tbody></table></div>
+      <p>More on lists as keys:</p>
+      <ul>
+        <li>JavaScript: a <code>Map</code> treats two separate lists as different keys, even if their items match.</li>
+        <li>Java: changing a list after using it as a key can make its entry impossible to find.</li>
+      </ul>` },
     ],
     complexity: {
       columns: ['Operation', 'Average', 'Worst'],
