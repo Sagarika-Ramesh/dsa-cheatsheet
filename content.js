@@ -278,6 +278,11 @@ def has_repeat(items):
         <li>Then you only need to know if you've passed that partner, and at which index.</li>
         <li>Keep a <a href="#hash-map">hash map</a> from each number to its index, and one lookup gives you both.</li>
       </ul>` },
+      { title: 'How many lookups', html: `<ul>
+        <li>One per number, so the whole search is <code>O(n)</code>. Each single lookup is <code>O(1)</code> on average.</li>
+        <li>With 1,000,000 numbers and no matching pair, that's 1,000,000 lookups. Testing every pair would take about 500 billion checks.</li>
+        <li>If there is a match, the loop stops as soon as it reaches the second number of the pair.</li>
+      </ul>` },
       { title: 'Watch out for', html: `<ul>
         <li>Look for the partner before saving the current number. Otherwise, with a target of 8, a single 4 would pair with itself.</li>
         <li>The two positions must be different, but the values can be equal: <code>[4, 4]</code> with a target of 8 gives <code>[0, 1]</code>.</li>
