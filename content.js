@@ -167,6 +167,7 @@ for i in range(n):
         <li><code>dict</code> is the hash map: each key has a value, as in <code>{"ana": 31}</code>.</li>
         <li>Since Python 3.7, looping over a dict gives the keys in the order they were first added. Changing a value keeps the key's place; deleting a key and adding it again moves it to the end.</li>
         <li>That's the order you added them, not sorted order. For sorted keys, use <code>sorted(d)</code>.</li>
+        <li>A set makes no such promise: its items can come out in any order, and the order can change between runs. To drop repeats and keep the order, use <code>list(dict.fromkeys(items))</code>.</li>
         <li><code>set</code> is the version with keys and no values.</li>
       </ul>` },
       { title: 'Dict operations', html: `<div class="scroll"><table><thead><tr><th>Task</th><th>Python</th><th>Average cost</th></tr></thead><tbody>
