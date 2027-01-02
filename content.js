@@ -232,6 +232,12 @@ for i in range(n):
         <li>JavaScript: a <code>Map</code> treats two separate lists as different keys, even if their items match.</li>
         <li>Java: changing a list after using it as a key can make its entry impossible to find.</li>
       </ul>` },
+      { title: 'Cost in interviews', html: `<ul>
+        <li>Calling a lookup <code>O(1)</code> is normally accepted. Saying "on average" shows you know about collisions.</li>
+        <li>A good hash function spreads keys across the slots, so the slow <code>O(n)</code> case is very unlikely with ordinary data.</li>
+        <li>You pay for the speed with memory. <a href="#two-sum">Two Sum</a> can end up saving nearly every number, which is <code>O(n)</code> extra space, to get from <code>O(n²)</code> time down to <code>O(n)</code>.</li>
+        <li>That's usually worth it, but mention the trade in case memory is tight.</li>
+      </ul>` },
     ],
     complexity: {
       columns: ['Operation', 'Average', 'Worst'],
