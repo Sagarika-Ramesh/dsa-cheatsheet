@@ -207,6 +207,20 @@ for i in range(n):
         <li>Finding a repeat this way takes <code>O(n)</code> time on average. Comparing every pair takes <code>O(n²)</code>.</li>
         <li>The cost is memory: the set can grow to hold all n items.</li>
       </ul>` },
+      { title: 'Reading a missing key', html: `<p>An easy mistake when counting: the first time a letter turns up, it has no count to add to.</p>
+      <ul>
+        <li>Breaks: <code>counts[ch] = counts[ch] + 1</code></li>
+        <li>Works: <code>counts[ch] = counts.get(ch, 0) + 1</code></li>
+        <li>In Python, <code>Counter(word)</code> from <code>collections</code> does the whole count for you.</li>
+      </ul>
+      <p>What the broken line does in each language, with whole number counts:</p>
+      <div class="scroll"><table><thead><tr><th>Language</th><th>On a missing key</th></tr></thead><tbody>
+        <tr><td>Python</td><td>KeyError</td></tr>
+        <tr><td>C#</td><td>KeyNotFoundException</td></tr>
+        <tr><td>Java</td><td>null, then a NullPointerException when you add 1</td></tr>
+        <tr><td>JavaScript</td><td>undefined, and adding 1 gives NaN</td></tr>
+        <tr><td>C++ [ ]</td><td>Adds the key with 0 and carries on</td></tr>
+      </tbody></table></div>` },
     ],
     complexity: {
       columns: ['Operation', 'Average', 'Worst'],
